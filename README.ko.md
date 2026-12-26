@@ -24,12 +24,12 @@
 **Claude Code**
 
 ```
-/plugin marketplace add WRL-SPR/pado-skills
+/plugin marketplace add jinquell/pado-skills
 /plugin install pado@pado-skills
 /plugin install dev@pado-skills
 ```
 
-**Pado:** 에이전트 연결 → 찾아보기 → 출처에 `WRL-SPR/pado-skills`를 더해요. 설치할 때 Pado가 스킬 파일을 검사해요.
+**Pado:** 에이전트 연결 → 찾아보기 → 출처에 `jinquell/pado-skills`를 더해요. 설치할 때 Pado가 스킬 파일을 검사해요.
 
 ## 개발 스킬
 

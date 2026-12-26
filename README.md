@@ -24,12 +24,12 @@ The skills are written in English and answer in your language.
 **Claude Code**
 
 ```
-/plugin marketplace add WRL-SPR/pado-skills
+/plugin marketplace add jinquell/pado-skills
 /plugin install pado@pado-skills
 /plugin install dev@pado-skills
 ```
 
-**Pado:** Agent connections → Browse → add `WRL-SPR/pado-skills` as a source. Pado checks a skill's files before installing it.
+**Pado:** Agent connections → Browse → add `jinquell/pado-skills` as a source. Pado checks a skill's files before installing it.
 
 ## Dev skills
 
