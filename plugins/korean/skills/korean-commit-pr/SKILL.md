@@ -1,25 +1,25 @@
 ---
 name: korean-commit-pr
-description: Write git commit messages and pull request descriptions in Korean for teams that use Korean in their history. Use when committing, writing a PR body, or when the repository's recent commits are in Korean (한국어 커밋 메시지, PR 설명).
+description: Write git commit messages and pull request descriptions in Korean. Use for "커밋 메시지 써 줘", "커밋해 줘", "PR 본문 써 줘", or whenever committing in a repository whose recent commits are in Korean.
 ---
 
 # 한국어 커밋 메시지와 PR 설명
 
-먼저 `git log --oneline -20`으로 저장소의 기존 형식을 봐요. 이미 정해진 형식(Conventional Commits 접두어, 이슈 번호 위치 등)이 있으면 그것을 따르고, 아래는 정해진 것이 없을 때의 기본이에요.
+먼저 `git log -20`과 `git diff --staged`를 봐요. 저장소에 정해진 형식(접두어, 이슈 번호 위치, 본문 말투)이 있으면 그것을 따르고, 아래는 정해진 것이 없을 때의 기본이에요.
 
 ## 커밋 제목
 
 - 50자 안쪽, 한 줄. 끝에 마침표를 찍지 않아요.
 - **무엇을 바꿨는지**를 명사형으로 끝내요: "로그인 실패 시 재시도 버튼 추가", "설정 파일 경로 오류 수정".
-- 자주 쓰는 끝말: 추가, 수정, 삭제, 변경, 개선, 정리, 분리, 이름 변경.
 - 접두어를 쓰는 저장소라면 영어 접두어 뒤에 한국어: `fix: 설정 파일 경로 오류 수정`.
+- 서로 상관없는 변경이 섞여 있으면 나눠 커밋하자고 말해요.
 
 ## 커밋 본문
 
 - 제목과 한 줄 띄우고, **왜** 바꿨는지를 써요. 무엇을 바꿨는지는 diff가 보여 줘요.
 - 한 줄 72자 안쪽에서 줄을 바꿔요.
-- 문장은 "~했어요" 또는 "~함" 중 저장소에서 쓰는 쪽으로 맞춰요. 섞지 마세요.
-- 관련 이슈는 마지막 줄에: `Closes #123`.
+- 말투는 "~했어요"가 기본이에요. 저장소 본문이 "~함"이면 그쪽에 맞추고, 섞지 않아요.
+- 관련 이슈는 마지막 줄에 써요. 완전히 해결하면 `Closes #123`, 일부만이면 `Refs #123`.
 
 예:
 
@@ -42,4 +42,4 @@ Closes #412
 4. **확인 방법**: 실행한 테스트와 결과, 직접 확인한 화면이나 명령
 5. **주의할 점**: 마이그레이션, 설정 변경, 되돌리는 방법, 아직 확인하지 못한 것
 
-확인하지 못한 것은 확인했다고 쓰지 말고 그대로 적어요.
+확인하지 않은 것은 확인했다고 쓰지 않아요. 테스트를 실행하지 않았다면 "확인 방법"에 그렇게 적어요.
