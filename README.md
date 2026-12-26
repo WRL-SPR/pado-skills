@@ -1,8 +1,23 @@
-<p align="center"><img src="assets/banner.svg" alt="pado-skills: agent skills for teams that work in Korean" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="pado-skills: multi-agent orchestration skills for Pado" width="100%"></p>
 
 <p align="center"><b>English</b> &nbsp;|&nbsp; <a href="README.ko.md">한국어</a></p>
 
-Coding agents can already write Korean. What drifts is the format: tone changes mid-screen, review comments have no severity, "done" reports don't say what was never run. These six small skills fix that. I made them because it bugged me.
+Skills for running several coding agents together in **Pado**, the IDE I'm building. An agent in a CLI such as Claude Code or Codex learns which role it has and how to hand work off without collisions. A set of everyday dev skills comes with it.
+
+The skills are written in English and answer in your language.
+
+## Pado orchestration
+
+[pado-orchestration](plugins/pado/skills/pado-orchestration/SKILL.md) picks a role from what the session actually has:
+
+| Role | When | What the agent does |
+|---|---|---|
+| Lead | Pado team tools with `board_add` | Splits work onto the board, asks you before adding a worker, does not poll |
+| Planner | Pado asks for a plan | Answers with the JSON list only, edits nothing |
+| Worker | A Pado task brief | Stays in its files and closes with `Result:` or `Blocked:` |
+| Without Pado | No team tools | Separate work copies, one owner per file, merge one at a time |
+
+**What it is not:** Pado is private for now, and the skill alone does not start agents. Team tools come from the Pado app, and `pado-cli` is built from Pado's source, not installed with it.
 
 ## Install
 
@@ -10,23 +25,24 @@ Coding agents can already write Korean. What drifts is the format: tone changes 
 
 ```
 /plugin marketplace add WRL-SPR/pado-skills
-/plugin install korean@pado-skills
+/plugin install pado@pado-skills
+/plugin install dev@pado-skills
 ```
 
 **Pado:** Agent connections → Browse → add `WRL-SPR/pado-skills` as a source. Pado checks a skill's files before installing it.
 
-## Korean skills
+## Dev skills
 
-Skills load on their own when a request matches. The skill text is written in Korean.
+These came from small annoyances: tone that drifts, reviews with no severity, "done" reports that skip what was never run. They load on their own when a request matches. Language-specific rules live in a `references/` file that is read only when needed (Korean for now).
 
 | Skill | Say | You get |
 |---|---|---|
-| [korean-code-review](plugins/korean/skills/korean-code-review/SKILL.md) | "코드 리뷰해 줘" | Severity labels, failure scenarios, a merge verdict |
-| [korean-commit-pr](plugins/korean/skills/korean-commit-pr/SKILL.md) | "커밋해 줘" | Messages that follow the repository's existing format |
-| [korean-work-report](plugins/korean/skills/korean-work-report/SKILL.md) | "뭐 했는지 정리해 줘" | What changed, what was verified, what was not |
-| [korean-release-notes](plugins/korean/skills/korean-release-notes/SKILL.md) | "릴리스 노트 써 줘" | Changes described the way users feel them |
-| [korean-ux-writing](plugins/korean/skills/korean-ux-writing/SKILL.md) | "문구 다듬어 줘" | One consistent tone, errors that say what to do next |
-| [korean-privacy-check](plugins/korean/skills/korean-privacy-check/SKILL.md) | "개인정보 점검해 줘" | Checklist for Korean personal data, with legal article numbers (not legal advice) |
+| [review-code](plugins/dev/skills/review-code/SKILL.md) | "Review this PR" | Severity labels, failure scenarios, a merge verdict |
+| [commit-pr](plugins/dev/skills/commit-pr/SKILL.md) | "Commit this" | Messages that follow the repository's existing style |
+| [work-report](plugins/dev/skills/work-report/SKILL.md) | "Summarize what you did" | What changed, what was verified, what was not |
+| [release-notes](plugins/dev/skills/release-notes/SKILL.md) | "Write release notes" | Changes described the way users feel them |
+| [ux-writing](plugins/dev/skills/ux-writing/SKILL.md) | "Polish this copy" | One tone, errors that say what to do next |
+| [privacy-check](plugins/dev/skills/privacy-check/SKILL.md) | "Check our PII handling" | A checklist, with a Korean law reference (not legal advice) |
 
 ## Recommended from others
 
@@ -39,12 +55,12 @@ Not my work. They install from their own repositories, pinned to a fixed version
 
 ## Does it help?
 
-Honest answer from a small test: a model finds about the same bugs with or without these skills. The difference is consistency: tone, labels, structure, and saying what wasn't checked. Tasks and notes are in [evals](evals/README.md).
+In small single-run tests on a light model, the differences were in form more than in insight. With the orchestration skill, plans used the dependency format Pado can read and a requested worker was not reported as started. For the dev skills, the same bugs tend to be found either way; tone, labels, structure and saying what wasn't checked improve. Tasks and results are in [evals](evals/README.md).
 
 ## Add a skill
 
-Create `plugins/korean/skills/<name>/SKILL.md` with `name` and `description` at the top, add the path to `.claude-plugin/marketplace.json`, and add a test task to `evals/`. Skills here contain text only: no scripts, no download commands.
+Create `plugins/<plugin>/skills/<name>/SKILL.md` in English with `name` and `description` at the top, add the path to `.claude-plugin/marketplace.json`, and add a test task to `evals/`. Skills here contain text only: no scripts, no download commands.
 
 ## License
 
-The Korean skills are [MIT](LICENSE). Recommended plugins follow their own licenses (both MIT).
+The Pado and dev skills are [MIT](LICENSE). Recommended plugins follow their own licenses (both MIT).
