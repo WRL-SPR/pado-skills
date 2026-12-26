@@ -1,8 +1,3 @@
----
-name: korean-commit-pr
-description: Write git commit messages and pull request descriptions in Korean. Use for "커밋 메시지 써 줘", "커밋해 줘", "PR 본문 써 줘", or whenever committing in a repository whose recent commits are in Korean.
----
-
 # 한국어 커밋 메시지와 PR 설명
 
 먼저 `git log -20`과 `git diff --staged`를 봐요. 저장소에 정해진 형식(접두어, 이슈 번호 위치, 본문 말투)이 있으면 그것을 따르고, 아래는 정해진 것이 없을 때의 기본이에요.

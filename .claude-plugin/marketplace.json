@@ -4,21 +4,29 @@
     "name": "WRL-SPR"
   },
   "metadata": {
-    "description": "Pado가 고른 에이전트 스킬 모음. 한국어 팀을 위한 스킬과 추천 스킬을 담았어요.",
-    "version": "0.2.0"
+    "description": "Multi-agent orchestration skills for Pado, plus everyday dev skills",
+    "version": "0.3.0"
   },
   "plugins": [
     {
-      "name": "korean",
-      "description": "한국어 스킬 팩: 코드 리뷰, 커밋과 PR, 작업 보고, 릴리스 노트, UI 문구, 개인정보 점검",
-      "source": "./plugins/korean",
+      "name": "pado",
+      "description": "Pado orchestration. Split work across agents and finish it the way Pado judges it",
+      "source": "./plugins/pado",
       "skills": [
-        "./skills/korean-code-review",
-        "./skills/korean-commit-pr",
-        "./skills/korean-work-report",
-        "./skills/korean-release-notes",
-        "./skills/korean-ux-writing",
-        "./skills/korean-privacy-check"
+        "./skills/pado-orchestration"
+      ]
+    },
+    {
+      "name": "dev",
+      "description": "Code review, commits and PRs, work reports, release notes, UI text and privacy checks, in your language",
+      "source": "./plugins/dev",
+      "skills": [
+        "./skills/review-code",
+        "./skills/commit-pr",
+        "./skills/work-report",
+        "./skills/release-notes",
+        "./skills/ux-writing",
+        "./skills/privacy-check"
       ]
     },
     {

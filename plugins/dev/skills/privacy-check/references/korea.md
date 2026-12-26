@@ -1,9 +1,4 @@
----
-name: korean-privacy-check
-description: Check code that handles personal data of Korean users for collection, consent, storage, logging, transfer and deletion problems. Use for "개인정보 점검해 줘", "개인정보 처리 괜찮은지 봐 줘", or when code collects or stores names, phone numbers, resident registration numbers, account or card numbers.
----
-
-# 한국 개인정보 코드 점검
+# 한국 개인정보 점검 기준
 
 한국 사용자의 개인정보를 다루는 코드를 볼 때 쓰는 점검표예요. **법률 자문이 아니에요.** 조항은 2026년 12월에 확인한 것이라 바뀌었을 수 있어요. 법적 판단은 담당자나 전문가에게 확인하라고 안내하세요.
 

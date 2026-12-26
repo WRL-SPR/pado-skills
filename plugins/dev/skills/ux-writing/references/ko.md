@@ -1,8 +1,3 @@
----
-name: korean-ux-writing
-description: Write and review Korean UI text, error messages and docs in natural 해요체. Use when adding or changing user-facing Korean strings, or for "문구 다듬어 줘", "오류 메시지 써 줘", "자연스럽게 고쳐 줘", "번역투 없애 줘".
----
-
 # 한국어 UI 문구와 문서
 
 사용자가 읽는 한국어(버튼, 안내, 오류 메시지, 설정 설명, README)를 쓰거나 고칠 때 따르세요.
@@ -53,7 +48,3 @@ description: Write and review Korean UI text, error messages and docs in natural
 - 숫자와 단위는 붙여 써요: 10MB, 3초, 3개. 큰 수는 쉼표: 12,000개.
 - 날짜는 "2026년 11월 8일" 또는 "11월 8일(일)". 시간은 "오후 3:20".
 - 영어 제품명과 코드는 원문 그대로 두고, 조사는 발음에 맞춰요: "GitHub에", "npm을".
-
-## 결과 보여 주기
-
-여러 문구를 고쳤다면 **전 / 후** 표로 보여 주고, 뜻이 달라질 수 있는 부분만 짧게 설명해요.
