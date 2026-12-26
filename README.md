@@ -1,33 +1,50 @@
-# Pado 스킬 모음
+<p align="center"><img src="assets/banner.svg" alt="pado-skills: agent skills for teams that work in Korean" width="100%"></p>
 
-Pado가 고른 에이전트 스킬이에요. Claude Code 플러그인 마켓플레이스 형식이라 Pado뿐 아니라 Claude Code에서도 바로 쓸 수 있어요.
+<p align="center"><b>English</b> &nbsp;|&nbsp; <a href="README.ko.md">한국어</a></p>
 
-## 담긴 것
+Coding agents can already write Korean. What drifts is the format: tone changes mid-screen, review comments have no severity, "done" reports don't say what was never run. These six small skills fix that. I made them because it bugged me.
 
-| 플러그인 | 스킬 | 하는 일 |
-|---|---|---|
-| korean | korean-ux-writing | 한국어 UI 문구, 오류 메시지, 문서를 자연스러운 해요체로 쓰고 다듬어요 |
-| | korean-commit-pr | 한국어 커밋 메시지와 PR 설명을 저장소 형식에 맞춰 써요 |
-| | korean-code-review | 심각도 표시와 실패 시나리오를 갖춘 한국어 코드 리뷰를 써요 |
-| | korean-privacy-check | 주민등록번호, 연락처, 계좌 같은 개인정보를 다루는 코드를 점검해요 |
-| ponytail | (DietrichGebert/ponytail) | 최소 수정과 군더더기 검토 |
-| security-audit | (cloudflare/security-audit-skill) | 보안 점검 |
+## Install
 
-## 쓰는 법
-
-**Pado:** 에이전트 연결 → 찾아보기 → 출처에 `WRL-SPR/pado-skills`를 더해요. 설치할 때 Pado가 스킬 내용을 검사해요.
-
-**Claude Code:**
+**Claude Code**
 
 ```
 /plugin marketplace add WRL-SPR/pado-skills
 /plugin install korean@pado-skills
 ```
 
-## 라이선스
+**Pado:** Agent connections → Browse → add `WRL-SPR/pado-skills` as a source. Pado checks a skill's files before installing it.
 
-korean 플러그인의 스킬은 [MIT](LICENSE)예요. ponytail과 security-audit는 각 저장소의 라이선스를 따라요.
+## Korean skills
 
-## 스킬 더하기
+Skills load on their own when a request matches. The skill text is written in Korean.
 
-`plugins/<플러그인>/skills/<스킬 이름>/SKILL.md`를 만들고 `.claude-plugin/marketplace.json`의 `skills` 목록에 경로를 더해요. SKILL.md 맨 위에는 `name`과 `description`이 있어야 해요. 실행 파일이나 내려받는 명령은 넣지 않아요.
+| Skill | Say | You get |
+|---|---|---|
+| [korean-code-review](plugins/korean/skills/korean-code-review/SKILL.md) | "코드 리뷰해 줘" | Severity labels, failure scenarios, a merge verdict |
+| [korean-commit-pr](plugins/korean/skills/korean-commit-pr/SKILL.md) | "커밋해 줘" | Messages that follow the repository's existing format |
+| [korean-work-report](plugins/korean/skills/korean-work-report/SKILL.md) | "뭐 했는지 정리해 줘" | What changed, what was verified, what was not |
+| [korean-release-notes](plugins/korean/skills/korean-release-notes/SKILL.md) | "릴리스 노트 써 줘" | Changes described the way users feel them |
+| [korean-ux-writing](plugins/korean/skills/korean-ux-writing/SKILL.md) | "문구 다듬어 줘" | One consistent tone, errors that say what to do next |
+| [korean-privacy-check](plugins/korean/skills/korean-privacy-check/SKILL.md) | "개인정보 점검해 줘" | Checklist for Korean personal data, with legal article numbers (not legal advice) |
+
+## Recommended from others
+
+Not my work. They install from their own repositories, pinned to a reviewed version.
+
+| Plugin | What it does | Before you install |
+|---|---|---|
+| [ponytail](https://github.com/DietrichGebert/ponytail) v5.4.0 | Smallest change that works, over-engineering review | In Claude Code it **installs hooks that run code**, is active in every session, and keeps a task log in `~/.config/ponytail/`. Turn off with `/ponytail off`. |
+| [security-audit](https://github.com/cloudflare/security-audit-skill) | Whole-repository security audit | A full audit can take hours and cost tens of dollars. Its README recommends running in a container. |
+
+## Does it help?
+
+Honest answer from a small test: a model finds about the same bugs with or without these skills. The difference is consistency: tone, labels, structure, and saying what wasn't checked. Tasks and notes are in [evals](evals/README.md).
+
+## Add a skill
+
+Create `plugins/korean/skills/<name>/SKILL.md` with `name` and `description` at the top, add the path to `.claude-plugin/marketplace.json`, and add a test task to `evals/`. Skills here contain text only: no scripts, no download commands.
+
+## License
+
+The Korean skills are [MIT](LICENSE). Recommended plugins follow their own licenses (both MIT).
