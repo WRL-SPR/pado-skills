@@ -1,6 +1,6 @@
 # Pado 스킬 모음
 
-[Pado](https://github.com/WRL-SPR/pado)가 고른 에이전트 스킬이에요. Claude Code 플러그인 마켓플레이스 형식이라 Pado뿐 아니라 Claude Code에서도 바로 쓸 수 있어요.
+Pado가 고른 에이전트 스킬이에요. Claude Code 플러그인 마켓플레이스 형식이라 Pado뿐 아니라 Claude Code에서도 바로 쓸 수 있어요.
 
 ## 담긴 것
 
