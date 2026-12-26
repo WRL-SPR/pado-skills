@@ -30,7 +30,7 @@ Skills load on their own when a request matches. The skill text is written in Ko
 
 ## Recommended from others
 
-Not my work. They install from their own repositories, pinned to a reviewed version.
+Not my work. They install from their own repositories, pinned to a fixed version.
 
 | Plugin | What it does | Before you install |
 |---|---|---|
