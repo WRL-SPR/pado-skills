@@ -1,9 +1,11 @@
 ---
 name: korean-code-review
-description: Review code changes and write the review in Korean, with clear severity labels and concrete failure scenarios. Use when asked for a code review in Korean, or when reviewing a PR for a Korean-speaking team (한국어 코드 리뷰).
+description: Review code changes and write the review in Korean with severity labels and concrete failure scenarios. Use for requests like "코드 리뷰해 줘", "이 PR 봐 줘", "변경사항 검토해 줘", or when a Korean-speaking team asks for a review.
 ---
 
 # 한국어 코드 리뷰
+
+리뷰만 요청받으면 코드를 고치지 않아요.
 
 ## 먼저 읽기
 
@@ -12,15 +14,21 @@ description: Review code changes and write the review in Korean, with clear seve
 
 ## 무엇을 찾나
 
-1. **정확성**: 잘못된 결과, 빠진 분기, 경계값(빈 값, 0, 아주 큰 값), 동시성
-2. **안전**: 입력 검증, 권한 확인, 비밀값 노출, 경로·명령 주입
-3. **실패 처리**: 오류를 삼키는 곳, 사용자에게 보이는 메시지, 재시도와 정리
+1. **정확성**: 잘못된 결과, 빠진 분기, 경계값(빈 값, 0, 음수, 아주 큰 값), 동시성
+2. **안전**: 입력 검증, 인증과 권한, 비밀값 노출, 경로·명령·SQL 주입
+3. **실패 처리**: 삼키는 오류, 처리되지 않는 비동기 오류, 일부만 성공했을 때 남는 상태, 재시도와 정리
 4. **성능**: 반복 안의 I/O, 불필요한 전체 읽기, 커지는 메모리
 5. **단순함**: 쓰이지 않는 코드, 중복, 필요 이상으로 일반화된 구조
 
+## 심각도
+
+- **[필수]**: 지금 코드로 잘못된 결과, 보안 구멍, 데이터 손실이 생겨요. 합치기 전에 고쳐야 해요.
+- **[권장]**: 고치면 좋지만 막을 정도는 아니에요. 성능과 구조 문제는 여기가 기본이고, 지금 규모에서 실제로 문제가 된다는 근거가 있을 때만 [필수]로 올려요.
+- **[참고]**: 질문, 취향, 나중에 할 일.
+
 ## 쓰는 법
 
-각 지적은 이 모양으로 써요.
+[필수]부터 순서대로 쓰고, 각 지적은 이 모양이에요.
 
 ```
 [필수] 파일:줄 — 한 줄 요약
@@ -28,9 +36,8 @@ description: Review code changes and write the review in Korean, with clear seve
 고치는 방향 (코드는 필요할 때만 짧게)
 ```
 
-- **[필수]**: 합치기 전에 고쳐야 하는 것. 실제로 틀리거나 위험한 것만.
-- **[권장]**: 고치면 좋지만 막을 정도는 아닌 것.
-- **[참고]**: 질문, 취향, 나중에 할 일.
+- 줄 번호를 모르면 함수나 경로 이름을 써요. 지어내지 않아요.
+- 원인이 같은 문제는 한 항목으로 묶어요.
 
 ## 어조
 
@@ -40,4 +47,4 @@ description: Review code changes and write the review in Korean, with clear seve
 
 ## 마무리
 
-맨 끝에 요약 한 단락: 필수 몇 개, 권장 몇 개, 합쳐도 되는지에 대한 의견. 직접 실행해 보지 않았다면 그렇다고 써요.
+요약 한 단락: 필수 몇 개, 권장 몇 개, 합쳐도 되는지에 대한 의견. 직접 실행해 보지 않았다면 그렇다고 써요.
